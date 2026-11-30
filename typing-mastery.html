@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>টাইপিং মাস্টারি – ১৫০০ ঘণ্টা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--mut:#6b7488;--ac:#2f5bea;--ln:#e6e9f2;--ok:#12a150;--bad:#d93a3a;--soft:#f4f6fc}
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--ink);font-family:'Hind Siliguri',system-ui,'Noto Sans Bengali','Segoe UI',sans-serif;font-size:16px}
+#app{max-width:780px;margin:0 auto;padding:0 14px calc(84px + env(safe-area-inset-bottom,0px))}
+#sync{display:none;position:sticky;top:0;z-index:5;gap:10px;align-items:center;justify-content:space-between;background:#fff7e0;border:1px solid #f3d98b;border-radius:0 0 12px 12px;padding:9px 12px;font-size:14px}
+h1{font-size:26px;margin:18px 0 2px}h2{font-size:18px;margin:20px 0 10px}.mut{color:var(--mut);font-size:14px;margin:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--ln);background:#fff;color:var(--ink);border-radius:10px;padding:9px 14px}
+button.pri,#sync button{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.card{border:1px solid var(--ln);border-radius:16px;padding:16px;margin:12px 0;background:#fff}
+.hero{display:flex;gap:18px;align-items:center}.big{font-size:34px;font-weight:700;line-height:1.1}.lvl{display:inline-block;margin-top:8px;background:var(--soft);border-radius:8px;padding:3px 10px;font-weight:600;color:var(--ac)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid3 .card{margin:0;padding:12px;border-radius:12px}.grid3 b{display:block;font-size:20px}
+.tk{text-align:left;width:100%;margin:0}.tk.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;margin:12px 0}.seg button{flex:1;border:0;background:transparent;padding:8px 4px;font-size:14px}.seg button.on{background:#fff;color:var(--ac);font-weight:700;box-shadow:0 0 0 1px var(--ln)}
+.les{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;border-radius:12px}.les i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;flex:none}.les.done i{background:var(--ok);color:#fff}.les.next{border-color:var(--ac)}.les small{display:block;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border-radius:20px}
+.stats{display:flex;gap:10px;margin-bottom:12px}.stats div{flex:1;background:var(--soft);border-radius:12px;padding:8px;text-align:center;font-size:13px;color:var(--mut)}.stats b{display:block;font-size:22px;color:var(--ink)}
+.typebox{position:relative;border:2px solid var(--ln);border-radius:14px;padding:14px;min-height:130px}.typebox:focus-within{border-color:var(--ac)}
+.txt{font-size:23px;line-height:1.75;word-break:break-word}.txt .ok{color:var(--ok)}.txt .bad{color:#fff;background:var(--bad);border-radius:3px}.txt .cur{background:#dfe7ff;border-radius:3px;box-shadow:0 2px 0 var(--ac)}.txt{color:#8a93a8}
+textarea{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0}
+.hint{margin:10px 0;min-height:30px;color:var(--mut);font-size:14px}.hint b{display:inline-block;min-width:24px;text-align:center;background:var(--soft);border:1px solid var(--ln);border-radius:6px;padding:1px 6px;margin-right:4px;color:var(--ink)}
+#kb{margin:12px auto;max-width:560px;user-select:none}.kr{display:flex;justify-content:center;gap:4px;margin-bottom:4px}
+.k{flex:1;max-width:44px;height:42px;border-radius:8px;background:var(--f,#eee);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.05;border:1px solid rgba(0,0,0,.06)}.k small{font-size:10px;color:var(--mut)}
+.k{position:relative;height:46px}.k em{position:absolute;top:2px;left:4px;font-size:10px;font-style:normal;font-weight:700;color:#4b5568;text-transform:uppercase}.k.on em{color:#cfdcff}.k.on{background:var(--ac);color:#fff;transform:translateY(-2px)}.k.on small{color:#dfe7ff}.k.sh{max-width:78px;font-size:12px;background:#eef0f6}.k.sp{max-width:240px;flex:5;font-size:12px;background:#eef0f6}
+.res{background:var(--soft);border-radius:14px;padding:14px;margin:10px 0;text-align:center}.res b{font-size:20px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px}.bars div{flex:1;background:var(--ac);border-radius:5px 5px 0 0;min-height:2px;position:relative}.bars span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:10px;color:var(--mut)}
+input{font:inherit;width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;margin:4px 0 10px}label{font-size:14px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;border-bottom:1px solid var(--ln);text-align:left}
+#nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--ln);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:9}
+#nav button{border:0;flex:1;max-width:150px;font-size:13px;color:var(--mut);background:transparent;padding:8px 2px}#nav button.on{color:var(--ac);font-weight:700;background:var(--soft)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;display:none;z-index:20}
+.kdc{font-size:84px;line-height:1.2;font-weight:600;margin:6px 0}.kc{display:inline-block;border:1px solid var(--ln);border-radius:10px;padding:4px 9px;font-size:18px}.kc small{color:var(--mut);font-size:11px}.kc.m{background:#e3f6ea;border-color:#9bd9b2}
+.kdbox{position:relative;text-align:center}.kdbox.bad .kdc{color:var(--bad)}.kdbox.ok .kdc{color:var(--ok)}
+</style></head><body>
+<div id="app"><div id="sync"></div><main id="main"></main></div>
+<nav id="nav"><button data-act="nav" data-v="home">হোম</button><button data-act="nav" data-v="learn">শিখুন</button><button data-act="nav" data-v="prac">প্র্যাকটিস</button><button data-act="nav" data-v="prog">অগ্রগতি</button><button data-act="nav" data-v="set">সেটিং</button></nav>
+<div id="toast"></div>
+<script>
+/*ENGINE*/
+const NF=s=>s.normalize('NFC');
+// ---- Bijoy layout (Unicode output). Edit here if your Bijoy chart differs. ----
+const BN={q:'ঙ',w:'য',e:'ড',r:'প',t:'ট',y:'চ',u:'জ',i:'হ',o:'গ',p:'\u09DC',a:'ৃ',s:'ু',d:'ি',f:'া',g:'্',h:'ব',j:'ক',k:'ত',l:'দ',z:'্য',x:'ও',c:'ে',v:'র',b:'ন',n:'স',m:'ম','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯','0':'০'};
+const BS={Q:'ং',W:'\u09DF',E:'ঢ',R:'ফ',T:'ঠ',Y:'ছ',U:'ঝ',I:'ঞ',O:'ঘ',P:'\u09DD',A:'ঋ',S:'ূ',D:'ী',F:'অ',G:'।',H:'ভ',J:'খ',K:'থ',L:'ধ',Z:'র্',X:'ঔ',C:'ৈ',V:'ল',B:'ণ',N:'ষ',M:'শ'};
+const BM={...BN,...BS};
+const isC=c=>c>='\u0995'&&c<='\u09B9';
+function bijoyDecode(raw){let out='',pend='',pre='',inC=0,hz=0;const fl=()=>{out+=pend;pend=''};
+ for(const k of raw){const v=NF(BM[k]??k);
+  if(v==='ি'||v==='ে'||v==='ৈ'){pre=v;continue}
+  if(isC(v[0])){if(inC&&hz)out+=v;else{fl();out+=v;if(pre){pend=pre;pre=''}}inC=1;hz=v.endsWith('্')}
+  else if(v==='্'||v==='্য'){out+=v;hz=v==='্'?1:0;if(!inC)inC=0}
+  else{fl();if(pre){out+=pre;pre=''}out+=v;inC=0;hz=0}}
+ return NF((out+pend+pre).replace(/অা/g,'আ'))}
+const RV={};for(const k in BM)RV[NF(BM[k])]=k;
+function toKeys(s){s=NF(s);let o='',i=0;const n=s.length;const cons=()=>{let c=s[i++];if(s[i]==='়')c+=s[i++];return c};
+ while(i<n){const ch=s[i];
+  if(isC(ch)){let ks='',pre='',post='';let c=cons();
+   if(c==='র'&&s[i]==='্'&&isC(s[i+1]||'')){ks+='Z';i++;c=cons()}
+   ks+=RV[c];
+   while(s[i]==='্'&&isC(s[i+1]||'')){if(s[i+1]==='য'&&s[i+2]!=='়'){ks+='z';i+=2}else{i++;ks+='g'+RV[cons()]}}
+   while(i<n&&'ািীুূৃেৈোং'.includes(s[i])){const m=s[i++];
+    if(m==='ি'||m==='ে'||m==='ৈ')pre+=RV[m];else if(m==='ো'){pre+=RV['ে'];post+='f'}else post+=RV[m]}
+   o+=pre+ks+post}
+  else{o+=ch==='আ'?'Ff':(RV[ch]??ch);i++}}
+ return o}
+// ---- Avro phonetic ----
+const AVC={kkh:'ক্ষ',GG:'জ্ঞ',Ng:'ঙ',NG:'ঞ',kh:'খ',gh:'ঘ',ch:'ছ',jh:'ঝ',Th:'ঠ',Dh:'ঢ',th:'থ',dh:'ধ',ph:'ফ',bh:'ভ',sh:'শ',Sh:'ষ',Rh:'ঢ়',k:'ক',g:'গ',c:'চ',j:'জ',T:'ট',D:'ড',N:'ণ',t:'ত',d:'দ',n:'ন',p:'প',f:'ফ',b:'ব',v:'ভ',m:'ম',z:'য',r:'র',l:'ল',s:'স',S:'শ',h:'হ',R:'ড়',y:'য়',q:'ক'};
+const AVV={OI:['ঐ','ৈ'],OU:['ঔ','ৌ'],oi:['ঐ','ৈ'],ou:['ঔ','ৌ'],rri:['ঋ','ৃ'],O:['ও','ো'],a:['আ','া'],i:['ই','ি'],I:['ঈ','ী'],u:['উ','ু'],U:['ঊ','ূ'],e:['এ','ে'],o:['অ','']};
+const AVS={ng:'ং',':':'ঃ','^':'ঁ','0':'০','1':'১','2':'২','3':'৩','4':'৪','5':'৫','6':'৬','7':'৭','8':'৮','9':'৯'};
+function avro(raw){let out='',pv='',i=0;
+ while(i<raw.length){let m=null,len=0;
+  for(let l=3;l>=1&&!m;l--){const t=raw.substr(i,l);if(t.length<l)continue;
+   if(AVC[t])m=['c',AVC[t]];else if(AVV[t])m=['v',AVV[t]];else if(AVS[t])m=['s',AVS[t]];if(m)len=l}
+  if(!m){out+=raw[i++];pv='';continue}
+  i+=len;
+  if(m[0]==='c'){out+=(pv==='C'?'্':'')+m[1];pv='C'}
+  else if(m[0]==='v'){if(pv==='C'){out+=m[1][1];pv=m[1][1]?'V':'O'}else{out+=m[1][0];pv='V'}}
+  else{out+=m[1];pv='V'}}
+ return NF(out)}
+/*ENDENGINE*/
+
+// ---- Data ----
+const BW=[['আমি','ami'],['আমার','amar'],['তুমি','tumi'],['দেশ','desh'],['কাজ','kaj'],['নাম','nam'],['বাড়ি','baRi'],['টাকা','Taka'],['ভাত','bhat'],['পানি','pani'],['মাছ','mach'],['বাজার','bajar'],['স্কুল','skul'],['কলম','kolom'],['খাতা','khata'],['ঠিকানা','Thikana'],['অফিস','ofis'],['হিসাব','hisab'],['নম্বর','nombor'],['তারিখ','tarikh'],['দাম','dam'],['শহর','shohor'],['বিল','bil'],['করি','kori'],['গাড়ি','gaRi'],['খাবার','khabar'],['বন্ধু','bondhu'],['পথ','poth'],['সময়','somoy'],['কথা','kotha'],['নদী','nodI'],['সব','sob'],['ঘর','ghor'],['ভালো','bhalO'],['দোকান','dOkan']];
+const EW='the of and to in is that for it with as was on be at by this have from or one had not but what all were when we there can an your which their said if do will each about how up out them then she many some so these would other into has more her two like him see time could no make than first been its who now people my made over did down only way find use may water long little very after words called just where most know'.split(' ');
+const ES=['Please check the customer name and address before saving.','The invoice was sent to the office on Monday morning.','Enter every record carefully and review the totals twice.','Accuracy is more important than speed in data entry.','Our team will update the stock list by the end of the day.','Keep the files in the correct folder and name them clearly.','The meeting is scheduled for next week at the main branch.','Always save your work before you close the program.'];
+const FN=['Rahim','Karim','Sumon','Nusrat','Tania','Hasan','Farhana','Imran','Sadia','Jamal','Mitu','Rafiq'],LN=['Uddin','Ahmed','Hossain','Akter','Khan','Chowdhury','Islam','Begum','Mia','Sarkar'],CT=['Comilla','Dhaka','Chittagong','Sylhet','Khulna','Rajshahi','Barisal','Cumilla'];
+const EL=['asdfjkl;','gh','eiru','qwopty','vnm,.','zxcb','ASDFJKLGHEIRUQWOPTYVNMZXCB','12345','67890','@#$%&*()-_/'];
+const ELN=['হোম রো (a s d f j k l ;)','g ও h যোগ','e i r u','q w o p t y','v n m , .','z x c b','Shift দিয়ে বড় হাতের অক্ষর','সংখ্যা ১–৫','সংখ্যা ৬–০','চিহ্ন @ # $ % & * ( ) - _ /'];
+const AVL=[['ক খ গ ঘ চ ছ জ ঝ',[['ক','k'],['খ','kh'],['গ','g'],['ঘ','gh'],['চ','c'],['ছ','ch'],['জ','j'],['ঝ','jh']]],['ট ঠ ড ঢ ত থ দ ধ',[['ট','T'],['ঠ','Th'],['ড','D'],['ঢ','Dh'],['ত','t'],['থ','th'],['দ','d'],['ধ','dh']]],['ন প ফ ব ভ ম র ল',[['ন','n'],['প','p'],['ফ','ph'],['ব','b'],['ভ','bh'],['ম','m'],['র','r'],['ল','l']]],['শ ষ স হ ড় য় ং ঙ',[['শ','sh'],['ষ','Sh'],['স','s'],['হ','h'],['ড়','R'],['য়','y'],['ং','ng'],['ঙ','Ng']]],['কার চিহ্ন (া ি ী ু ূ ে ো ৈ)',[['কা','ka'],['কি','ki'],['কী','kI'],['কু','ku'],['কূ','kU'],['কে','ke'],['কো','kO'],['কৈ','kOI']]]];
+const BJL=[['হোম রো: ক ত দ ব',['ক','ত','দ','ব']],['কার চিহ্ন: কা কি কী কু কূ কে কৃ কো',['কা','কি','কী','কু','কূ','কে','কৈ','কৃ','কো']],['উপরের সারি: গ হ জ চ ট ড প ঙ',['গ','হ','জ','চ','ট','ড','প','ঙ']],['Shift ব্যঞ্জন: খ থ ধ ভ ঘ ঝ ছ ঠ ঢ ফ',['খ','থ','ধ','ভ','ঘ','ঝ','ছ','ঠ','ঢ','ফ']],['নিচের সারি: র ল ন ণ স ষ ম শ য ও',['র','ল','ন','ণ','স','ষ','ম','শ','য','ও']],['বিশেষ বর্ণ: ং ড় ঢ় য় অ আ ঞ',['ং','ড়','ঢ়','য়','অ','আ','ঞ']]];
+const EC=[['words','শব্দ'],['sent','বাক্য'],['num','সংখ্যা'],['name','নাম'],['mail','ইমেইল ও ফোন'],['rec','রেকর্ড'],['mix','মিশ্র ও চিহ্ন']];
+const BC=[['words','শব্দ'],['line','লাইন'],['num','সংখ্যা'],['mob','মোবাইল নম্বর'],['money','টাকার হিসাব'],['rec','রেকর্ড']];
+const TR={en:'English',av:'বাংলা – Avro',bj:'বাংলা – Bijoy'};
+const rnd=a=>a[Math.random()*a.length|0],ri=(a,b)=>a+(Math.random()*(b-a+1)|0),rep=(n,f)=>Array.from({length:n},f),cap=s=>s[0].toUpperCase()+s.slice(1);
+const BD='০১২৩৪৫৬৭৮৯',bd=s=>[...s].map(c=>BD[c]??c).join(''),sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const nm=()=>rnd(FN)+' '+rnd(LN),ph=()=>'01'+rnd([3,5,6,7,8,9])+String(ri(1e7,99999999));
+function genEn(c){switch(c){case'words':return rep(24,()=>rnd(EW));case'sent':return sh(ES).slice(0,3);case'num':return rep(9,()=>String(ri(1000,99999999)));case'name':return rep(7,nm);
+case'mail':return rep(4,()=>{const f=rnd(FN).toLowerCase()+ri(1,99)+'@gmail.com';return f+' '+ph()});case'rec':return rep(4,()=>`ID-${ri(1000,9999)} ${nm()} ${rnd(CT)} ${ri(500,99999)}`);
+default:return rep(10,()=>rnd([cap(rnd(EW))+ri(10,99),'#'+ri(100,999),ri(1,9)+','+ri(100,999)+'.'+ri(10,99),rnd(EW).toUpperCase()+'-'+ri(100,999),'('+rnd(EW)+')']))}}
+function genBn(c){const w=()=>rnd(BW),n=l=>{const s=String(ri(10**(l-1),10**l-1));return[bd(s),s]};
+switch(c){case'words':return rep(14,w);case'line':return rep(22,w);case'num':return rep(9,()=>n(ri(3,8)));case'mob':return rep(5,()=>{const s=ph();return[bd(s),s]});
+case'money':return rep(4,()=>[BW[20],n(ri(3,5)),BW[7]]).flat(1).map(x=>x);
+default:return rep(3,()=>[BW[5],w(),BW[18],n(ri(3,6))]).flat(1)}}
+function build(tr,items){if(tr==='en'){const t=items.join(' ');return{text:t,keys:t}}
+ const text=NF(items.map(x=>x[0]).join(' '));return{text,keys:tr==='av'?items.map(x=>x[1]).join(' '):toKeys(text)}}
+function mkItems(tr,kind,id){
+ if(kind==='cat')return tr==='en'?genEn(id):genBn(id);
+ if(tr==='en'){const all=EL.slice(0,id+1).join(''),nw=EL[id];return rep(14,()=>rep(ri(2,5),()=>rnd(Math.random()<.65?nw:all)).join(''))}
+ const g=(tr==='av'?AVL:BJL)[id][1];return sh([...g,...g,...g]).map(x=>tr==='bj'?[x]:x)}
+
+// ---- State ----
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const blank=()=>({upd:0,sec:{en:0,av:0,bj:0},days:{},best:{en:0,av:0,bj:0},les:{},hist:[],goal:4,kd:{}});
+let S=blank();try{S=JSON.parse(ls.get('tm_state'))||S}catch(e){}
+let GH={};try{GH=JSON.parse(ls.get('tm_gh'))||{}}catch(e){}
+let dirty=ls.get('tm_dirty')==='1',view='home',T='en',P=null,tick=null,KD=null;
+const $=s=>document.querySelector(s),dk=()=>new Date().toLocaleDateString('en-CA'),tot=()=>S.sec.en+S.sec.av+S.sec.bj,GOAL=1500*3600;
+const fh=s=>Math.floor(s/3600)+'h '+String(Math.floor(s%3600/60)).padStart(2,'0')+'m',esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lv=h=>h<100?'নতুন':h<300?'শিক্ষানবিস':h<600?'মধ্যম':h<1000?'দক্ষ':h<1500?'অভিজ্ঞ':'এক্সপার্ট';
+function persist(){ls.set('tm_state',JSON.stringify(S))}
+function save(){S.upd=Date.now();persist();dirty=true;ls.set('tm_dirty','1');bar()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+const lessons=tr=>tr==='en'?ELN:(tr==='av'?AVL:BJL).map(x=>x[0]);
+const passed=(tr,i)=>S.les[tr+i]&&S.les[tr+i].acc>=90;
+const nextLes=tr=>{const n=lessons(tr);for(let i=0;i<n.length;i++)if(!passed(tr,i))return i;return -1};
+function streak(){let n=0,d=new Date();if(!(S.days[d.toLocaleDateString('en-CA')]>=60))d.setDate(d.getDate()-1);while(S.days[d.toLocaleDateString('en-CA')]>=60){n++;d.setDate(d.getDate()-1)}return n}
+
+// ---- GitHub sync ----
+const ghOK=()=>GH.tok&&GH.repo;
+const gh=(m,b)=>fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.path||'typing-progress.json'}`+(m==='GET'?'?t='+Date.now():''),{method:m,headers:{Authorization:'Bearer '+GH.tok,Accept:'application/vnd.github+json'},body:b?JSON.stringify(b):undefined});
+async function pull(){const r=await gh('GET');if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status);const j=await r.json();return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))}
+async function push(){try{let sha;const r=await gh('GET');if(r.ok)sha=(await r.json()).sha;else if(r.status!==404)throw new Error('GitHub '+r.status);
+ const x=await gh('PUT',{message:'typing progress '+new Date().toISOString(),content:btoa(unescape(encodeURIComponent(JSON.stringify(S)))),sha});if(!x.ok)throw new Error('GitHub '+x.status);
+ dirty=false;ls.set('tm_dirty','0');toast('GitHub-এ আপলোড হয়েছে ✓')}catch(e){toast('আপলোড হয়নি: '+e.message)}bar()}
+function bar(){const b=$('#sync');let h='';
+ if(!navigator.onLine)h=`<span>● অফলাইন${dirty?' – অসংরক্ষিত অগ্রগতি (GitHub-এ আপলোড হয়নি)':''}</span>`;
+ else if(dirty)h=`<span>● অসংরক্ষিত অগ্রগতি</span><button data-act="up">${ghOK()?'GitHub-এ আপলোড করুন':'GitHub সেট করুন'}</button>`;
+ b.innerHTML=h;b.style.display=h?'flex':'none'}
+
+// ---- Practice ----
+const dec=r=>P.tr==='en'?r:P.tr==='av'?avro(r):bijoyDecode(r);
+function startP(tr,kind,id){commit();const b=build(tr,mkItems(tr,kind,id));P={tr,kind,id,...b,raw:'',act:0,last:0,cm:0,done:0,open:1};view='prac';render()}
+function commit(){if(!P)return;const d=(P.act-P.cm)/1000;if(d>0){S.sec[P.tr]+=d;S.days[dk()]=(S.days[dk()]||0)+d;P.cm=P.act;save()}}
+function leave(){commit();P=null;clearInterval(tick)}
+const seg=(()=>{const f=Intl.Segmenter?new Intl.Segmenter('bn',{granularity:'grapheme'}):null;return s=>f?[...f.segment(s)].map(x=>[x.index,x.segment]):[...s].map((c,i)=>[i,c])})();
+function draw(){const d=dec(P.raw),t=P.text;let h='',pc='',run='';const flush=()=>{if(run)h+=`<span class="${pc}">${run}</span>`;run=''};
+ for(const[i,g]of seg(t)){const e=i+g.length;let c=d.length<=i?(i===d.length?'cur':''):(d.length>=e&&d.slice(i,e)===g?'ok':(d.length>=e?'bad':'cur'));
+  if(c!==pc||c==='cur'){flush();pc=c}run+=g===' '?'&nbsp;':esc(g)}flush();$('#txt').innerHTML=h;
+ const nk=P.keys[P.raw.length];$('#kb').innerHTML=kb(P.tr,nk);
+ $('#hint').innerHTML=P.tr==='en'?'':'পরের কী: '+[...P.keys.slice(P.raw.length,P.raw.length+10)].map(c=>`<b>${c===' '?'␣':c}</b>`).join('');live()}
+function live(){if(!P)return;const m=Math.max(P.act,1000)/60000;$('#sw').textContent=Math.round(P.raw.length/5/m);$('#st').textContent=Math.floor(P.act/60000)+':'+String(Math.floor(P.act/1000)%60).padStart(2,'0');
+ const d=dec(P.raw),t=P.text;let ok=0;for(let i=0;i<d.length;i++)if(d[i]===t[i])ok++;$('#sa').textContent=(d.length?Math.round(100*ok/d.length):100)+'%'}
+function onIn(){if(P.done)return;const n=Date.now();if(P.last&&n-P.last<5000)P.act+=n-P.last;P.last=n;P.raw=this.value.replace(/\n/g,'');draw();if(dec(P.raw).length>=P.text.length)finish()}
+function finish(){P.done=1;const d=dec(P.raw),t=P.text;let ok=0;for(let i=0;i<t.length;i++)if(d[i]===t[i])ok++;
+ const acc=Math.round(100*ok/Math.max(t.length,d.length)),wpm=Math.round(P.raw.length/5/(Math.max(P.act,1000)/60000));commit();
+ if(acc>=90&&wpm>S.best[P.tr])S.best[P.tr]=wpm;
+ let msg=acc>=90?'চমৎকার!':'আরেকটু নির্ভুলতা দরকার (৯০%+ হলে পাস)';
+ if(P.kind==='les'){const k=P.tr+P.id,o=S.les[k]||{acc:0,wpm:0};if(acc>=o.acc)S.les[k]={acc,wpm};if(acc>=90)msg='পাঠ সম্পন্ন ✓'}
+ S.hist.push({t:Date.now(),tr:P.tr,k:P.kind==='les'?'পাঠ '+(P.id+1):'প্র্যাকটিস',w:wpm,a:acc,s:Math.round(P.act/1000)});S.hist=S.hist.slice(-300);save();
+ $('#ta').blur();$('#res').innerHTML=`<b>${msg}</b><br>${wpm} WPM · নির্ভুলতা ${acc}%`;$('#res').style.display='block'}
+function initP(){const ta=$('#ta');ta.value=P.raw;ta.oninput=onIn;ta.onpaste=e=>e.preventDefault();ta.focus();draw();clearInterval(tick);let c=0;tick=setInterval(()=>{if(!P||P.done)return;if(P.last&&Date.now()-P.last<5000){P.act+=250;P.last=Date.now()}live();if(++c%80===0)commit()},250)}
+const KR=['1234567890-','qwertyuiop','asdfghjkl;','zxcvbnm,.'],FC=['#ffe0e0','#ffe9cf','#fff6bf','#d9f3dc','#d9f3dc','#d6ecff','#d6ecff','#fff6bf','#ffe9cf','#ffe0e0','#ffe0e0'],SY={'!':'1','@':'2','#':'3','$':'4','%':'5','&':'7','*':'8','(':'9',')':'0','_':'-',':':';','<':',','>':'.','?':'/'};
+const lab=v=>/^[\u09BC-\u09D7\u0981-\u0983]/.test(v)?'\u25CC'+v:v;
+function kb(tr,nk){let w='',s=0;if(nk){if(/[A-Z]/.test(nk)){w=nk.toLowerCase();s=1}else if(SY[nk]){w=SY[nk];s=1}else w=nk}
+ const B=tr==='bj'&&!(view==='kd'&&KD&&KD.hide&&!KD.fail);const k=(c,i)=>{const a=B?(BN[c]?lab(NF(BN[c])):c):c,b=B&&BS[c.toUpperCase()]&&/[a-z]/.test(c)?lab(NF(BS[c.toUpperCase()])):'';return`<div class="k${w===c?' on':''}" style="--f:${FC[i]}">${B?`<em>${c}</em>`:''}${a}${b?`<small>${b}</small>`:''}</div>`};
+ return KR.map(r=>`<div class="kr">${[...r].map(k).join('')}</div>`).join('')+`<div class="kr"><div class="k sh${s?' on':''}">Shift</div><div class="k sp${w===' '?' on':''}">Space</div></div>`}
+
+// ---- Bijoy key drill ----
+const KG=[['হোম রো','asdfghjkl'],['উপরের সারি','qwertyuiop'],['নিচের সারি','zxcvbnm'],['Shift: উপরের সারি','QWERTYUIOP'],['Shift: হোম ও নিচের সারি','ASDFGHJKLZXCVBNM'],['সংখ্যা','1234567890']];
+const KNM={'্':'হসন্ত','্য':'য-ফলা','র্':'রেফ'},kn=k=>/[A-Z]/.test(k)?'Shift + '+k.toLowerCase():k;
+function kdNext(){const ks=KD.keys,w=ks.map(k=>{const s=S.kd[k]||{ok:0,bad:0};return k===KD.cur&&ks.length>1?0:1+s.bad*2+Math.max(0,5-s.ok)});let r=Math.random()*w.reduce((a,b)=>a+b,0),i=0;while(i<ks.length-1&&(r-=w[i])>0)i++;KD.cur=ks[i];KD.fail=0}
+function startKD(i){commit();P=null;S.kd=S.kd||{};KD={keys:[...KG[i][1]],ok:0,bad:0,hide:0,last:0,msg:'',flash:''};kdNext();view='kd';render()}
+function kdDraw(){const c=KD.cur,v=NF(BM[c]);$('#kdc').textContent=lab(v);$('#kdn').textContent=KNM[v]||'';
+ $('#kdm').textContent=KD.fail?'ভুল! সঠিক কী: '+kn(c)+' – সেটি চাপুন':(KD.msg||'');$('#kdb').className='kdbox '+(KD.fail?'bad':KD.flash);
+ $('#kds').textContent='সঠিক '+KD.ok+' · ভুল '+KD.bad;$('#kb').innerHTML=kb('bj',KD.fail||!KD.hide?c:'');
+ $('#kdh').innerHTML=KD.keys.map(k=>{const s=S.kd[k]||{ok:0,bad:0};return`<span class="kc ${s.ok>=5?'m':''}">${lab(NF(BM[k]))} <small>${KD.hide?'':kn(k)+' · '}${s.ok}✓</small></span>`}).join(' ')}
+function kdIn(){const c=this.value.slice(-1);this.value='';if(!c)return;const n=Date.now();if(KD.last&&n-KD.last<5000){const d=(n-KD.last)/1000;S.sec.bj+=d;S.days[dk()]=(S.days[dk()]||0)+d}KD.last=n;
+ const st=S.kd[KD.cur]=S.kd[KD.cur]||{ok:0,bad:0};
+ if(c===KD.cur){if(!KD.fail){st.ok++;KD.ok++;KD.msg='✓ '+kn(KD.cur)+' = '+lab(NF(BM[KD.cur]));KD.flash='ok'}else KD.msg='';kdNext()}
+ else{if(!KD.fail){st.bad++;KD.bad++}KD.fail=1;KD.flash='bad'}
+ save();kdDraw()}
+function initKD(){const t=$('#kta');t.oninput=kdIn;t.focus();$('#kdb').onclick=()=>t.focus();kdDraw()}
+const kdCard=()=>`<div class="card"><b>🔑 আগে কী শিখুন (Bijoy কী-ড্রিল)</b><p class="mut">কোন কী চাপলে কোন বর্ণ আসে – প্রথমে হাইলাইট দেখে, পরে সাহায্য ছাড়া বারবার অনুশীলন করুন।</p><div class="chips" style="margin-top:10px">${KG.map((g,i)=>`<button data-act="kd" data-i="${i}">${g[0]}</button>`).join('')}</div></div><div class="card"><b>Bijoy কী-চার্ট</b><p class="mut">কোণার ছোট ইংরেজি অক্ষর = কিবোর্ডের কী · মাঝের বড় = Bangla বর্ণ · নিচের ছোট = Shift চেপে।</p>${kb('bj','')}</div>`;
+// ---- Views ----
+const segc=()=>`<div class="seg">${Object.keys(TR).map(t=>`<button class="${T===t?'on':''}" data-act="trk" data-t="${t}">${TR[t]}</button>`).join('')}</div>`;
+const V={
+home(){const t=tot(),h=t/3600,p=Math.min(1,t/GOAL),td=S.days[dk()]||0,rem=Math.max(0,1500-h),fin=new Date(Date.now()+rem/Math.max(.25,S.goal)*864e5).toLocaleDateString('bn-BD',{year:'numeric',month:'short',day:'numeric'}),nl=nextLes(T);
+ return`<h1>টাইপিং মাস্টারি</h1><p class="mut">ডেটা এন্ট্রি অপারেটর হওয়ার ১৫০০ ঘণ্টার প্রশিক্ষণ</p>
+ <div class="card hero"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#e6e9f2" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="#2f5bea" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="${326.7*(1-p)}" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-size="22" font-weight="700" fill="#14213d">${(p*100).toFixed(1)}%</text></svg>
+ <div><div class="big">${fh(t)}</div><div class="mut">১৫০০ ঘণ্টার মধ্যে</div><span class="lvl">${lv(h)}</span></div></div>
+ <div class="grid3"><div class="card"><b>${fh(td)}</b><span class="mut">আজ (লক্ষ্য ${S.goal}h)</span></div><div class="card"><b>${streak()} দিন</b><span class="mut">টানা অনুশীলন</span></div><div class="card"><b style="font-size:15px">${fin}</b><span class="mut">শেষ হওয়ার আনুমানিক দিন</span></div></div>
+ <h2>ট্র্যাক</h2>${Object.keys(TR).map(t=>`<button class="card tk ${T===t?'on':''}" data-act="trk" data-t="${t}" data-go="1"><b>${TR[t]}</b><br><span class="mut">${fh(S.sec[t])} · সেরা গতি ${S.best[t]} WPM · পাঠ ${lessons(t).filter((_,i)=>passed(t,i)).length}/${lessons(t).length}</span></button>`).join('')}
+ <button class="pri" style="width:100%;padding:14px;margin-top:8px" data-act="${nl<0?'prac':'les'}" data-i="${nl}">${nl<0?'সব পাঠ শেষ – প্র্যাকটিসে যান':'চালিয়ে যান: '+TR[T]+' – পাঠ '+(nl+1)}</button>`},
+kd(){return`<div class="row"><button data-act="kdback">← ফিরুন</button><button data-act="kdhide">${KD.hide?'সাহায্য চালু করুন':'সাহায্য বন্ধ (পরীক্ষা)'}</button></div>
+ <div class="card"><div class="kdbox" id="kdb"><p class="mut">এই বর্ণ লিখতে কোন কী চাপবেন?</p><div class="kdc" id="kdc"></div><div class="mut" id="kdn"></div><div id="kdm" style="min-height:24px;font-weight:600"></div><textarea id="kta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;resize:none"></textarea></div>
+ <p class="mut" id="kds" style="text-align:center"></p><div id="kb"></div><h2>এই গ্রুপের অগ্রগতি (৫ বার ঠিক = ✓)</h2><div id="kdh" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>`},
+learn(){const n=lessons(T),nl=nextLes(T);return`<h1>শিখুন</h1><p class="mut">প্রতিটি পাঠে ৯০%+ নির্ভুলতা পেলে পাস।</p>${segc()}${T==='bj'?kdCard():''}${n.map((x,i)=>`<button class="les ${passed(T,i)?'done':i===nl?'next':''}" data-act="les" data-i="${i}"><i>${passed(T,i)?'✓':i+1}</i><span>${x}<small>${S.les[T+i]?'সেরা: '+S.les[T+i].acc+'% · '+S.les[T+i].wpm+' WPM':'এখনও করা হয়নি'}</small></span></button>`).join('')}`},
+prac(){if(P&&P.open)return`<div class="row"><button data-act="back">← ফিরুন</button><span class="mut">${TR[P.tr]} · ${P.kind==='les'?'পাঠ '+(P.id+1):'প্র্যাকটিস'}</span></div>
+ <div class="card"><div class="stats"><div><b id="sw">0</b>WPM</div><div><b id="sa">100%</b>নির্ভুলতা</div><div><b id="st">0:00</b>সময়</div></div>
+ <div class="typebox"><div class="txt" id="txt"></div><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div><div class="hint" id="hint"></div><div class="res" id="res" style="display:none"></div><div id="kb"></div>
+ <div class="row"><button data-act="restart">আবার একই</button><button class="pri" data-act="next">নতুন অনুশীলন</button></div></div>`;
+ return`<h1>প্র্যাকটিস</h1><p class="mut">প্রতিবার নতুন এলোমেলো টেক্সট আসে – যত খুশি অনুশীলন করুন।</p>${segc()}<div class="card"><h2 style="margin-top:0">ক্যাটাগরি বেছে নিন</h2><div class="chips">${(T==='en'?EC:BC).map(c=>`<button data-act="cat" data-id="${c[0]}">${c[1]}</button>`).join('')}</div></div>`},
+prog(){const days=rep(14,(_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return[d.getDate(),S.days[d.toLocaleDateString('en-CA')]||0]}),mx=Math.max(600,...days.map(x=>x[1]));
+ return`<h1>অগ্রগতি</h1><div class="card"><b>গত ১৪ দিন (মিনিট)</b><div class="bars" style="margin:14px 0 26px">${days.map(d=>`<div style="height:${d[1]/mx*100}%" title="${Math.round(d[1]/60)} মিনিট"><span>${d[0]}</span></div>`).join('')}</div></div>
+ <div class="card"><b>সাম্প্রতিক সেশন</b><table><tr><th>ট্র্যাক</th><th>ধরন</th><th>WPM</th><th>নির্ভুলতা</th></tr>${S.hist.slice(-12).reverse().map(h=>`<tr><td>${TR[h.tr]}</td><td>${h.k}</td><td>${h.w}</td><td>${h.a}%</td></tr>`).join('')||'<tr><td colspan="4" class="mut">এখনও কোনো সেশন নেই</td></tr>'}</table></div>`},
+set(){return`<h1>সেটিং</h1><div class="card"><label>দৈনিক লক্ষ্য (ঘণ্টা)</label><input id="goal" type="number" min="0.5" step="0.5" value="${S.goal}"><button data-act="goal">সংরক্ষণ</button></div>
+ <div class="card"><b>GitHub সিঙ্ক</b><p class="mut">অগ্রগতি যেকোনো ডিভাইসে পেতে। Fine-grained token দিন (শুধু এই repo, Contents: Read and write)।</p>
+ <label>Repository (owner/repo)</label><input id="repo" value="${GH.repo||''}" placeholder="sayeed/typing-data"><label>ফাইলের নাম</label><input id="path" value="${GH.path||'typing-progress.json'}"><label>Token</label><input id="tok" type="password" value="${GH.tok||''}">
+ <div class="row"><button class="pri" data-act="gsave">সেভ</button><button data-act="up">এখনই আপলোড</button><button data-act="pull">GitHub থেকে লোড</button></div></div>
+ <div class="card"><button data-act="reset" style="color:var(--bad)">সব অগ্রগতি মুছুন</button></div>`}};
+function render(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='kd'?'learn':view)));$('#main').innerHTML=V[view]();if(view==='prac'&&P&&P.open)initP();if(view==='kd')initKD();bar();window.scrollTo(0,0)}
+document.addEventListener('click',async e=>{const a=e.target.closest('[data-act]');if(!a)return;const d=a.dataset,act=d.act;
+ if(act==='nav'){if(P)leave();KD=null;view=d.v;render()}
+ else if(act==='kd')startKD(+d.i)
+ else if(act==='kdback'){KD=null;view='learn';render()}
+ else if(act==='kdhide'){KD.hide^=1;KD.fail=0;kdDraw();$('#kta').focus()}
+ else if(act==='trk'){T=d.t;if(d.go){view='learn'}render()}
+ else if(act==='les'){if(d.i<0)return;startP(T,'les',+d.i)}
+ else if(act==='prac'){view='prac';render()}
+ else if(act==='cat')startP(T,'cat',d.id)
+ else if(act==='restart'){const {tr,kind,id}=P;P.raw='';const b=P;commit();P={...b,raw:'',act:0,last:0,cm:0,done:0};render()}
+ else if(act==='next')startP(P.tr,P.kind,P.id)
+ else if(act==='back'){leave();render()}
+ else if(act==='goal'){S.goal=Math.max(.5,+$('#goal').value||4);save();toast('লক্ষ্য সেভ হয়েছে')}
+ else if(act==='gsave'){GH={repo:$('#repo').value.trim(),path:$('#path').value.trim()||'typing-progress.json',tok:$('#tok').value.trim()};ls.set('tm_gh',JSON.stringify(GH));toast('GitHub সেটিং সেভ হয়েছে');bar()}
+ else if(act==='up'){if(!ghOK()){view='set';render();return}if(!navigator.onLine)return toast('ইন্টারনেট নেই');await push()}
+ else if(act==='pull'){try{if(!ghOK())throw new Error('আগে সেটিং দিন');const r=await pull();if(!r)return toast('GitHub-এ ফাইল নেই');S=r;persist();dirty=false;ls.set('tm_dirty','0');toast('GitHub থেকে লোড হয়েছে ✓');render()}catch(x){toast('লোড হয়নি: '+x.message)}}
+ else if(act==='reset'&&confirm('সব অগ্রগতি মুছে যাবে। নিশ্চিত?')){S=blank();save();render()}});
+addEventListener('online',bar);addEventListener('offline',bar);addEventListener('beforeunload',commit);
+render();
+if(ghOK()&&navigator.onLine&&!dirty)pull().then(r=>{if(r&&r.upd>S.upd){S=r;persist();toast('GitHub থেকে সর্বশেষ অগ্রগতি লোড হয়েছে');render()}}).catch(()=>{});
+</script></body></html>
